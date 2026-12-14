@@ -1,6 +1,6 @@
 # Toolshop QA Portfolio — End-to-End Functional & API Testing
 
-End-to-end Quality Assurance portfolio built around **Practice Software Testing** (`https://with-bugs.practicesoftwaretesting.com`), demonstrating structured test planning, Gherkin acceptance criteria, test execution in **Zephyr Essential**, atomic defect reporting in **Jira**, and upcoming API test automation in **Postman**.
+End-to-end Quality Assurance portfolio built around **Practice Software Testing** (`https://with-bugs.practicesoftwaretesting.com`), demonstrating structured test planning, Gherkin acceptance criteria, test execution in **Zephyr Essential**, atomic defect reporting in **Jira**, and automated REST API testing with root-cause isolation in **Postman**.
 
 ---
 
@@ -8,11 +8,12 @@ End-to-end Quality Assurance portfolio built around **Practice Software Testing*
 
 - **System Under Test (SUT):** Practice Software Testing (E-Commerce Web Application — Bug-Injected Environment)
 - **Test Management & Defect Tracking:** Jira Cloud (`TOOL` project) & Zephyr Essential
+- **API Testing & Isolation:** Postman (Collection Runner & Environment Variables)
 - **Environment:** Google Chrome / macOS (with Chrome DevTools Network & Console inspection)
 - **Repository Structure:**
   - [`docs/jira-zephyr/`](./docs/jira-zephyr/) — Test Plan, Execution Coverage charts, and full Traceability Matrix (`PDF`).
   - [`docs/bug-evidences/`](./docs/bug-evidences/) — Visual screenshots and console/network captures for all reported defects.
-  - [`postman/`](./postman/) — *(Upcoming)* REST API testing collection and automated assertions.
+  - [`postman/`](./postman/) — REST API test collection, sanitized environment, runner evidence, and findings documentation.
   - [`playwright/`](./playwright/) — *(Upcoming)* End-to-end UI test automation suite.
 
 ---
@@ -33,7 +34,7 @@ A total of **16 manual test cases** (`SCRUM-T1` through `SCRUM-T16`) mapped acro
 ### Execution Coverage & Traceability Artifacts
 - **Full Traceability Report (Requirements → Test Cases → Execution → Bugs):** [View Traceability Report (PDF)](./docs/jira-zephyr/traceability-report.pdf)
 
-![Test Execution Results by Coverage](./docs/jira-zephyr/execution-coverage-by-story.jpg)
+![Test Execution Results by Coverage](./docs/jira-zephyr/execution-coverage-by-story.png)
 
 ---
 
@@ -52,7 +53,17 @@ Six atomic functional bugs were identified, isolated, and documented in Jira wit
 
 ---
 
-## 4. Release Recommendation (Go / No-Go)
+## 4. REST API Testing & Root-Cause Isolation (Postman)
+
+To verify backend behavior directly and separate **Frontend vs. Backend** defects on `https://api-with-bugs.practicesoftwaretesting.com`, a 5-request Postman suite (`TC-API-01` through `TC-API-05`) with 11 automated assertions (`11/11` passed) was executed via Collection Runner using a dynamic `auth_token` stored in the environment (sanitized before export).
+
+* **Frontend-Layer Defects Confirmed (`TOOL-15` & `TOOL-19`):** `GET /products?sort=price,asc` returns products properly sorted by ascending price (`TC-API-03`) and `GET /invoices` returns valid persisted invoice records (`TC-API-05`), isolating both issues to the **Frontend** rather than the API/database layer.
+* **Client-Side Cart Architecture (`TOOL-16` / `TOOL-17`):** `POST /carts` returns `404 Not Found` and DevTools shows no cart API requests when adding items, confirming that cart state and subtotal calculations are handled client-side in this `with-bugs` build.
+* **Artifacts & Documentation:** [Postman Suite README](./postman/README.md) · [Collection (`toolshop-api-tests.collection.json`)](./postman/toolshop-api-tests.collection.json) · [Sanitized Environment (`toolshop-bug-environment.json`)](./postman/toolshop-bug-environment.json) · [Runner Results](./postman/postman-runner-results.png)
+
+---
+
+## 5. Release Recommendation (Go / No-Go)
 
 **Status:** **NO-GO**
 
