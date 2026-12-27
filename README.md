@@ -44,12 +44,12 @@ Six atomic functional bugs were identified, isolated, and documented in Jira wit
 
 | Bug ID | Module | Summary | Severity | Priority | Visual Evidence |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **TOOL-14** | Auth | User is not redirected to `/auth/login` after signing out | Medium | Medium | [Screenshot](./docs/bug-evidences/auth_logout-no-redirect.jpg) |
-| **TOOL-15** | Catalog | Price sort options (`Low - High` and `High - Low`) apply inverted ordering | Medium | Medium | [Low-High](./docs/bug-evidences/catalog_sort-price-low-to-high-inverted.jpg) / [High-Low](./docs/bug-evidences/catalog_sort-price-high-to-low-inverted.jpg) |
-| **TOOL-16** | Cart | Adding an available product triggers an error toast (`"Oeps, something went wrong."`) despite updating the cart badge | Major | Medium | [Screenshot](./docs/bug-evidences/cart_add-item-displays-error-toast.jpg) |
+| **TOOL-14** | Auth | User is not redirected to `/auth/login` after signing out | Medium | Medium | [Screenshot](./docs/bug-evidences/auth_logout-no-redirect.png) |
+| **TOOL-15** | Catalog | Price sort options (`Low - High` and `High - Low`) apply inverted ordering | Medium | Medium | [Low-High](./docs/bug-evidences/catalog_sort-price-low-to-high-inverted.png) / [High-Low](./docs/bug-evidences/catalog_sort-price-high-to-low-inverted.png) |
+| **TOOL-16** | Cart | Adding an available product triggers an error toast (`"Oeps, something went wrong."`) despite updating the cart badge | Major | Medium | [Screenshot](./docs/bug-evidences/cart_add-item-displays-error-toast.png) |
 | **TOOL-17** | Cart | Individual item line subtotals display `$00.00` instead of calculating `Price × Quantity` | Major | Medium | [Screenshot](./docs/bug-evidences/cart_line-subtotals-display-zero.jpg) |
-| **TOOL-18** | Cart | Clicking the remove (`×`) button does not delete items from the cart | Major | High | [Screenshot](./docs/bug-evidences/cart_remove-item-button-unresponsive.jpg) |
-| **TOOL-19** | Checkout | Completed purchase does not generate an invoice record in `My Account > Invoices` | Major | High | [Screenshot](./docs/bug-evidences/invoices_missing-after-purchase.jpg) |
+| **TOOL-18** | Cart | Clicking the remove (`×`) button does not delete items from the cart | Major | High | [Screenshot](./docs/bug-evidences/cart_remove-item-button-unresponsive.png) |
+| **TOOL-19** | Checkout | Completed purchase does not generate an invoice record in `My Account > Invoices` | Major | High | [Screenshot](./docs/bug-evidences/invoices_missing-after-purchase.png) |
 
 ---
 
